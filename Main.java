@@ -6,7 +6,8 @@ import java.util.Scanner;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
+    public static void main() {
+
         Scanner sc = new Scanner(System.in);
         /*
         1.Write a program to find all of the longest word in a given dictionary.
@@ -18,7 +19,7 @@ public class Main {
         String[] words = {"cat", "dog", "red", "is", "am"};
         int cou = 0;
         for (int i = 0; i < words.length; i++) {
-            if (words[0].length() > cou) {
+            if (words[i].length() > cou) {
                 cou = words[i].length();
             }
         }
@@ -26,6 +27,7 @@ public class Main {
             if (words[i].length() == cou) {
                 System.out.print(words[i] + "  ");
             }
+        }
         /*
         2.Write a program that displays the number of occurrences of an element
          in the array.Original Array:  [1,1,1,3,3,5]
@@ -34,22 +36,17 @@ public class Main {
         1 occurs 3 times
         9 occurs 0 time
          */
-            System.out.println("Enter Size Of Array:");
-            int size = sc.nextInt();
-            int[] number = new int[size];
-            int count = 0;
-            for (int ii = 0; ii < size; ii++) {
-                System.out.println("Enter Number" + (ii + 1));
-                number[ii] = sc.nextInt();
+        int[] arr = {1, 1, 1, 3, 3, 5};
+        int count = 0;
+        System.out.println("Enter number to search:");
+        int search = sc.nextInt();
+        for (int j = 0; j < arr.length; j++) {
+
+            if (arr[j] == search) {
+                count++;
             }
-            System.out.println("Enter number to search:");
-            int search = sc.nextInt();
-            for (int j = 0; j < size; j++) {
-                if (number[j] == search) {
-                    count++;
-                }
-            }
-            System.out.println(search + " occurs " + count + " times");
+        }
+        System.out.println(search + " occurs " + count + " times");
 
         /*
         3.Write a program to find the k largest elements in a given array.
@@ -58,23 +55,23 @@ public class Main {
          Expected Output:
          3 largest elements of the said array are:
          100 25 17 */
-            int[] numbers = {1, 4, 17, 7, 25, 3, 100};
-            System.out.println("Enter number size");
-            int s = sc.nextInt();
-            int max;
-            System.out.println(s + " largest ");
-            for (int j = 0; j < s; j++) {
-                max = numbers[0];
-                int maxIndex = 0;
-                for (int ia = 1; ia < numbers.length; ia++) {
-                    if (numbers[ia] > max) {
-                        max = numbers[ia];
-                        maxIndex = ia;
-                    }
+        int[] numbers = {1, 4, 17, 7, 25, 3, 100};
+        System.out.println("Enter number size");
+        int s = sc.nextInt();
+        int max;
+        System.out.println(s + " largest ");
+        for (int j = 0; j < s; j++) {
+            max = numbers[0];
+            int maxIndex = 0;
+            for (int ia = 1; ia < numbers.length; ia++) {
+                if (numbers[ia] > max) {
+                    max = numbers[ia];
+                    maxIndex = ia;
                 }
-                System.out.print(max + " ");
-                numbers[maxIndex] = Integer.MIN_VALUE;
             }
+            System.out.print(max + " ");
+            numbers[maxIndex] = Integer.MIN_VALUE;
+        }
         /*
      4. Create a method to reverse an array of integers.
     Implement the method without creating a new array.  Original Array:[5,4,3,2,1]
@@ -82,12 +79,12 @@ public class Main {
     Reversed Array:
     1 2 3 4 5
          */
-            int[] numberr = {5, 4, 3, 2, 1};
-            reverseArray(numberr);
-            System.out.println("Reversed Array:");
-            for (int ig = 0; ig < numberr.length; ig++) {
-                System.out.print(numberr[ig] + " ");
-            }
+        int[] numberr = {5, 4, 3, 2, 1};
+        reverseArray(numberr);
+        System.out.println("Reversed Array:");
+        for (int ig = 0; ig < numberr.length; ig++) {
+            System.out.print(numberr[ig] + " ");
+        }
     /*
         5. Write a menu driven Java program with following option:
      1. Accept elements of an array
@@ -96,76 +93,76 @@ public class Main {
      4. Sort the array
      5.To Stop the size of the array should be entered by the user.
      */
-            System.out.println("Enter size of array:");
-            int sizee = sc.nextInt();
-            int[] arr = new int[sizee];
-            int choice = 0;
-            while (choice != 5) {
-                System.out.println("\n1- Accept elements");
-                System.out.println("2- Display elements");
-                System.out.println("3- Search element");
-                System.out.println("4- Sort array");
-                System.out.println("5- Stop");
-                System.out.print("Enter your choice: ");
-                choice = sc.nextInt();
-                switch (choice) {
-                    case 1:
-                        for (int iy = 0; iy < sizee; iy++) {
-                            System.out.print("Enter number " + (iy + 1) + ": ");
-                            arr[iy] = sc.nextInt();
-                        }
-                        break;
+        System.out.println("Enter size of array:");
+        int sizee = sc.nextInt();
+        int[] arra = new int[sizee];
+        int choice = 0;
+        while (choice != 5) {
+            System.out.println("\n1- Accept elements");
+            System.out.println("2- Display elements");
+            System.out.println("3- Search element");
+            System.out.println("4- Sort array");
+            System.out.println("5- Stop");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    for (int iy = 0; iy < sizee; iy++) {
+                        System.out.print("Enter number " + (iy + 1) + ": ");
+                        arra[iy] = sc.nextInt();
+                    }
+                    break;
 
-                    case 2:
+                case 2:
 
-                        for (int io = 0; io < sizee; io++) {
-                            System.out.print(arr[io] + " ");
+                    for (int io = 0; io < sizee; io++) {
+                        System.out.print(arra[io] + " ");
+                    }
+                    System.out.println();
+                    break;
+                case 3:
+                    System.out.print("Enter number to search: ");
+                    int sarch = sc.nextInt();
+                    boolean found = false;
+                    for (int iw = 0; iw < sizee; iw++) {
+                        if (arra[iw] == sarch) {
+                            found = true;
                         }
-                        System.out.println();
-                        break;
-                    case 3:
-                        System.out.print("Enter number to search: ");
-                        int sarch = sc.nextInt();
-                        boolean found = false;
-                        for (int iw = 0; iw < sizee; iw++) {
-                            if (arr[iw] == sarch) {
-                                found = true;
+                    }
+                    if (found) {
+                        System.out.println("Element found");
+                    } else {
+                        System.out.println("Element not found");
+                    }
+                    break;
+
+                case 4:
+                    for (int ih = 0; ih < sizee - 1; ih++) {
+                        for (int j = ih + 1; j < sizee; j++) {
+
+                            if (arra[ih] > arra[j]) {
+                                int temp = arra[ih];
+                                arra[ih] = arra[j];
+                                arra[j] = temp;
                             }
                         }
-                        if (found) {
-                            System.out.println("Element found");
-                        } else {
-                            System.out.println("Element not found");
-                        }
-                        break;
+                    }
 
-                    case 4:
-                        for (int ih = 0; i < sizee - 1; i++) {
-                            for (int j = ih + 1; j < sizee; j++) {
-
-                                if (arr[ih] > arr[j]) {
-                                    int temp = arr[ih];
-                                    arr[ih] = arr[j];
-                                    arr[j] = temp;
-                                }
-                            }
-                        }
-
-                        System.out.println("Array sorted");
-                        break;
-                    case 5:
-                        System.out.println(" stop ");
-                        break;
-                    case 6:
-                        System.out.println("Enter size of array:");
+                    System.out.println("Array sorted");
+                    break;
+                case 5:
+                    System.out.println(" stop ");
+                    break;
+                case 6:
+                    System.out.println("Enter size of array:");
 
 
-                        int[] arry = new int[sizee];
+                    int[] arry = new int[sizee];
 
-                    default:
-                        System.out.println("Invalid choice");
-                }
+                default:
+                    System.out.println("Invalid choice");
             }
+        }
 
         /*
        6. Create a method that generates a random number within a given range. Allow the user to
@@ -178,20 +175,20 @@ public class Main {
         numbers within the specified range:
         71 - 98 - 96 - 71 - 71
          */
-            System.out.println("Enter the minimum value of the range:");
-            int min = sc.nextInt();
-            System.out.println("Enter the maximum value of the range:");
-            int maax = sc.nextInt();
-            System.out.println("Enter the number of random numbers to generate:");
-            int countt = sc.nextInt();
-            System.out.println("Random numbers within the specified range:");
-            for (int iv = 0; iv < countt; iv++) {
-                int result = randomNumber(min, maax);
-                System.out.print(result);
-                if (iv < countt - 1) {
-                    System.out.print(" - ");
-                }
+        System.out.println("Enter the minimum value of the range:");
+        int min = sc.nextInt();
+        System.out.println("Enter the maximum value of the range:");
+        int maax = sc.nextInt();
+        System.out.println("Enter the number of random numbers to generate:");
+        int countt = sc.nextInt();
+        System.out.println("Random numbers within the specified range:");
+        for (int iv = 0; iv < countt; iv++) {
+            int result = randomNumber(min, maax);
+            System.out.print(result);
+            if (iv < countt - 1) {
+                System.out.print(" - ");
             }
+        }
         /*
         7. Write a program that checks the strength of a password.
          Create a method that evaluates a
@@ -216,19 +213,19 @@ public class Main {
     Enter a password: 3456 Expected Output:
     Password is weak.
          */
-            System.out.print("Enter password: ");
-            String password = sc.nextLine();
-            int totalScore = checkLength(password)
-                    + checkSpecialCharacters(password)
-                    + checkUpperCaseLowerCase(password);
-            System.out.println("Score: " + totalScore);
-            if (totalScore >= 8) {
-                System.out.println("Strong Password");
-            } else if (totalScore >= 5) {
-                System.out.println("Moderately Strong Password");
-            } else {
-                System.out.println("Weak Password");
-            }
+        System.out.print("Enter password: ");
+        String password = sc.nextLine();
+        int totalScore = checkLength(password)
+                + checkSpecialCharacters(password)
+                + checkUpperCaseLowerCase(password);
+        System.out.println("Score: " + totalScore);
+        if (totalScore >= 8) {
+            System.out.println("Strong Password");
+        } else if (totalScore >= 5) {
+            System.out.println("Moderately Strong Password");
+        } else {
+            System.out.println("Weak Password");
+        }
 
         /*
         8. Create a method that generates the Fibonacci sequence up to a specified
@@ -244,25 +241,26 @@ public class Main {
          Fibonacci sequence with 10 terms:
          0 1 1 2 3 5 8 13 21 34
          */
-            System.out.print("Enter the number of Fibonacci terms to generate: ");
-            int n = sc.nextInt();
+        System.out.print("Enter the number of Fibonacci terms to generate: ");
+        int n = sc.nextInt();
 
-            fibonacci(n);
+        fibonacci(n);
 
-
-        }
 
     }
 
+
+
+
     /*
-      ***************************
-      *           ALL           *
-      *         Methods         *
-      ***************************
+     ***************************
+     *           ALL           *
+     *         Methods         *
+     ***************************
 
      */
 
-                      /*Methods- Q.َ4*/
+    /*Methods- Q.َ4*/
 
     public static void reverseArray(int[] number) {
         int start = 0;
@@ -275,12 +273,14 @@ public class Main {
             end--;
         }
     }
+
     /*Methods- Q.َ6*/
     public static int randomNumber(int min, int max) {
         Random random = new Random();
         int number = random.nextInt(max - min + 1) + min;
         return number;
     }
+
     /*Methods- Q.َ7*/
     static int checkLength(String password) {
         if (password.length() <= 5) {
@@ -291,6 +291,7 @@ public class Main {
             return 3;
         }
     }
+
     static int checkSpecialCharacters(String password) {
         for (int i = 0; i < password.length(); i++) {
             char ch = password.charAt(i);
@@ -300,6 +301,7 @@ public class Main {
         }
         return 0;
     }
+
     static int checkUpperCaseLowerCase(String password) {
         boolean upper = false;
         boolean lower = false;
@@ -317,6 +319,7 @@ public class Main {
         }
         return 0;
     }
+
     /*Methods- Q.َ8*/
     public static void fibonacci(int n) {
         int first = 0;
@@ -328,7 +331,10 @@ public class Main {
             second = next;
         }
     }
-    }
+}
+
+
+
 
 
 
